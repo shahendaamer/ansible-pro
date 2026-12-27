@@ -1,0 +1,15 @@
+---
+- name: Install the web package
+  ansible.builtin.apt:
+    name: "{{ package_name }}"
+    state: present
+    update_cache: true
+
+- name: Deploy the index page from template
+  ansible.builtin.template:
+    src: "{{ template_name }}"
+    dest: /var/www/html/index.html
+    mode: "0644"
+  notify:
+    - Copy web files
+    - Restart web service
